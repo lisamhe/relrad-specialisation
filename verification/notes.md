@@ -2,29 +2,33 @@
 
 Kort logg over hvilke tester som er kjørt, hva som var forventet og hva som ble observert.
 
-## SimpleTest
+## Caser
 
-Basert på `SimpleTest.xlsx` fra RELRAD_software. Kjøres med `scripts/run_simpletest.py` (alle caser, eller f.eks. `run_simpletest.py B`).
-Resultater: `results/RELRAD_SimpleTest_Case{X}.xlsx` og `results/MC_SimpleTest_Case{X}_b{0.05,0.01,0.005}.xlsx`.
+Alle caser kjøres med `scripts/run_cases.py` (alle, eller f.eks. `run_cases.py Case2_E 0.01 0.005`; standard beta = 0.05).
+Resultater: `results/RELRAD_<navn>.xlsx` og `results/MC_<navn>_b{0.05,0.01,0.005}.xlsx`.
 
-### Case A
+### Case A – SimpleTest
 
-- **Input:** `inputs/SimpleTest_CaseA.xlsx`
+- **Input:** `inputs/SimpleTest_CaseA.xlsx` (basert på `SimpleTest.xlsx` fra RELRAD_software; 7 buser, 3 lastpunkter)
 - **Endringer fra originalen:** _beskriv her_
 - **Forventet:** _f.eks. håndberegnede indekser / referanseverdier_
 - **Observert:** _..._
 
-### Case B
+### Case B – RBTS Bus 2
 
-- **Input:** `inputs/SimpleTest_CaseB.xlsx`
-- **Endringer fra originalen:** _beskriv her_
+37 buser, 22 lastpunkter. Varianter:
+- `inputs/RBTS_Case2_A.xlsx` – uten reserveforbindelser, transformator r = 200 h
+- `inputs/RBTS_Case2_A_backup.xlsx` – med reserveforbindelser BS1 (B6–B8) og BS2 (B12–B16), r = 200 h
+- `inputs/RBTS_Case2_E_backup.xlsx` – med reserveforbindelser, transformator r = 10 h (utskifting); RELRAD stemmer eksakt med Aabergs `Verified_Results/RBTS_Bus_2/RELRAD_Results_Bus2_Case_E.xlsx`
+
+- **Kilde / endringer:** _beskriv her_
 - **Forventet:** _..._
 - **Observert:** _..._
 
-### Case C
+### Case C – CINELDI (kommer senere)
 
-- **Input:** `inputs/SimpleTest_CaseC.xlsx`
-- **Endringer fra originalen:** _beskriv her_
+- **Input:** _..._
+- **Kilde / endringer:** _beskriv her_
 - **Forventet:** _..._
 - **Observert:** _..._
 

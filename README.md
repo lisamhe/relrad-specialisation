@@ -21,7 +21,7 @@ Endringer i originalkoden gjøres i egne, tydelig merkede commits.
 .
 ├── Extended-RELRAD-main/   # Originalkode (minst mulig endret)
 └── verification/           # Eget arbeid
-    ├── inputs/             # Egne/modifiserte inputsystemer
+    ├── inputs/             # Caser: <System>_Case<X>.xlsx
     ├── scripts/            # Kjørescript, ett per test
     ├── results/            # Resultater brukt i rapporten
     └── notes.md            # Logg: hva er testet, forventet vs. observert
@@ -41,8 +41,9 @@ uv pip install -r ../requirements.txt   # eller: pip install -r ../requirements.
 Fra rotmappen (eller med Run-knappen i VS Code):
 
 ```bash
-python verification/scripts/run_simpletest.py        # alle caser (A, B, C)
-python verification/scripts/run_simpletest.py B      # kun case B
+python verification/scripts/run_cases.py          # alle caser i verification/inputs/
+python verification/scripts/run_cases.py Case2_E  # kun caser som matcher
+python verification/scripts/run_cases.py Case2_E 0.01 0.005  # valgte beta (standard 0.05)
 python verification/scripts/run_cineldi.py
 ```
 
