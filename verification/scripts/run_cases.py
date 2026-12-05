@@ -8,6 +8,8 @@ Bruk:
     python verification/scripts/run_cases.py Case2_E            # kun caser som matcher
     python verification/scripts/run_cases.py Case2_E 0.01 0.005 # valgte beta-verdier
     python verification/scripts/run_cases.py Case2_A.xlsx       # kun eksakt Case2_A (ikke _backup)
+    python verification/scripts/run_cases.py Case2_E 0.005 --suffix=mcfix
+        # legger til _mcfix i resultatfilnavnet, så tidligere resultater ikke overskrives
 """
 import glob
 import os
@@ -30,6 +32,8 @@ def is_number(s):
 
 
 args = sys.argv[1:]
+suffix = ''.join(f'_{a.split("=", 1)[1]}' for a in args if a.startswith('--suffix='))
+args = [a for a in args if not a.startswith('--suffix=')]
 betas = [float(a) for a in args if is_number(a)] or DEFAULT_BETAS
 filters = [a for a in args if not is_number(a)]
 
@@ -44,10 +48,10 @@ if not files:
 for input_file in files:
     name = os.path.splitext(os.path.basename(input_file))[0]
 
-    rr.RELRAD(input_file, os.path.join(RESULTS, f'RELRAD_{name}.xlsx'), DSEBF=False)
+    rr.RELRAD(input_file, os.path.join(RESULTS, f'RELRAD_{name}{suffix}.xlsx'), DSEBF=False)
     print(f'[{name}] RELRAD ferdig', flush=True)
 
     for beta in betas:
-        out = os.path.join(RESULTS, f'MC_{name}_b{beta}.xlsx')
+        out = os.path.join(RESULTS, f'MC_{name}_b{beta}{suffix}.xlsx')
         mc.MonteCarlo(input_file, out, beta=beta, DSEBF=False)
         print(f'[{name}] MCS ferdig (beta={beta})', flush=True)

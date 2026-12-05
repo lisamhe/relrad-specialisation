@@ -197,8 +197,8 @@ def MonteCarlo(loc, outFile, beta = 0.05, nCap = 0, DSEBF = True, DERS = False, 
 
 
 def GenerateHistory (l, r):
-    TTF = (-1/l) * np.log(rng.uniform(0,0.999)) * 8736
-    TTR = -r * np.log(rng.uniform(0,0.999))
+    TTF = (-1/l) * np.log(rng.uniform(1e-12, 1)) * 8736
+    TTR = -r * np.log(rng.uniform(1e-12, 1))
     return TTF, TTR
 
 
