@@ -1,0 +1,6 @@
+# Testet med Python 3.12
+pandas==2.3.3
+numpy==2.5.5
+openpyxl==3.1.5
+matplotlib==3.11.2
+tqdm==4.70.1
