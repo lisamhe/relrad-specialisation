@@ -25,17 +25,8 @@ Resultater: `results/RELRAD_<navn>.xlsx` og `results/MC_<navn>_b{0.05,0.01,0.005
 - **Forventet:** _..._
 - **Observert:** _..._
 
-### Case C – CINELDI (kommer senere)
+### Case 3 – CINELDI
 
-- **Input:** _..._
-- **Kilde / endringer:** _beskriv her_
-- **Forventet:** _..._
-- **Observert:** _..._
-
-## CINELDI
-
-- **Input:** `Extended-RELRAD-main/RELRAD_software/Test_Systems_Verified/CINELDI.xlsx` (uendret)
-- **Skript:** `scripts/run_cineldi.py`
-- **Resultater:** `results/RELRAD_CINELDI.xlsx`, `results/MC_CINELDI_b0.05.xlsx`
-- **Sammenlign med:** `Extended-RELRAD-main/RELRAD_software/RELRAD_software_results/CINELDI_results.xlsx`
-- **Observert:** _..._
+- **Input:** `inputs/CINELDI_Case3.xlsx` (kopi av Aabergs `CINELDI.xlsx`)
+- **Resultater:** `results/RELRAD_CINELDI_Case3.xlsx`, `results/MC_CINELDI_Case3_b0.01.xlsx` (original), `results/MC_CINELDI_Case3_b0.01_mcfix.xlsx` (korrigert)
+- **Sammenlign med:** `Extended-RELRAD-main/RELRAD_software/RELRAD_software_results/CINELDI_results.xlsx` (RELRAD stemmer eksakt)
