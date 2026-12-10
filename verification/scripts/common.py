@@ -1,7 +1,7 @@
-"""Felles oppsett for verifikasjonsskriptene.
+"""Common setup for the verification scripts.
 
-Legger Extended-RELRAD-main på sys.path slik at pakken RELRAD_software kan
-importeres, skjuler ufarlige pandas-advarsler og definerer standardmapper.
+Adds Extended-RELRAD-main to sys.path so that the RELRAD_software package can
+be imported, hides harmless pandas warnings and defines the standard folders.
 """
 import os
 import sys
@@ -18,7 +18,7 @@ ORIGINAL_SYSTEMS = os.path.join(CODE_ROOT, 'RELRAD_software', 'Test_Systems_Veri
 
 sys.path.insert(0, CODE_ROOT)
 
-# Skjul pandas-advarsler om chained assignment (ufarlige med pandas 2.x)
+# Hide pandas warnings about chained assignment (harmless with pandas 2.x)
 warnings.simplefilter('ignore', FutureWarning)
 warnings.simplefilter('ignore', UserWarning)
 try:
