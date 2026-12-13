@@ -1,50 +1,61 @@
-# RELRAD – verifikasjon (spesialiseringsprosjekt)
+# RELRAD – verification (specialisation project)
 
-Dette repoet inneholder test og verifikasjon av RELRAD-programvaren som del av et spesialiseringsprosjekt.
+Verification of the RELRAD software (analytical method and sequential Monte Carlo
+simulation), as part of a specialisation project at NTNU.
 
-## Kilde og kreditering
+## Source and credit
 
-Koden i [`Extended-RELRAD-main/`](Extended-RELRAD-main/) er hentet fra tidligere masteroppgaver:
+The code in [`Extended-RELRAD-main/`](Extended-RELRAD-main/) comes from earlier master's theses:
 
-- `RELRAD_software/` – original RELRAD-software av Sondre Modalsli Aaberg
-- `Extended_RELRAD/` – utvidet implementasjon av Jørgen Bratvold
+- `RELRAD_software/` – RELRAD software by Sondre Modalsli Aaberg
+- `Extended_RELRAD/` – extended implementation by Jørgen Bratvold
 
-Se [`Extended-RELRAD-main/README.md`](Extended-RELRAD-main/README.md) og [`CITATION.cff`](Extended-RELRAD-main/CITATION.cff).
-Koden er lisensiert under GNU GPL v3.0 (se [`LICENSE`](Extended-RELRAD-main/LICENSE)), og dette repoet distribueres under samme lisens.
+See [`Extended-RELRAD-main/README.md`](Extended-RELRAD-main/README.md). The code is licensed
+under GNU GPL v3.0, and this repository is distributed under the same licence. The original
+code is marked with the git tag `original-aaberg-bratvold`.
 
-Utgangspunktet er merket med git-taggen `original-aaberg-bratvold`.
-Endringer i originalkoden gjøres i egne, tydelig merkede commits.
+## Change to the original code
 
-## Struktur
+In `GenerateHistory` in [`MonteCarloSimulation.py`](Extended-RELRAD-main/RELRAD_software/MonteCarloSimulation.py),
+the random numbers for TTF and TTR are drawn from U(1e-12, 1) instead of U(0, 0.999).
+The original sampling is kept in `verification/scripts/common.py`, so the results in the
+report can be reproduced.
+
+## Structure
 
 ```text
-.
-├── Extended-RELRAD-main/   # Originalkode (minst mulig endret)
-└── verification/           # Eget arbeid
-    ├── inputs/             # Caser: <System>_Case<X>.xlsx
-    ├── scripts/            # Kjørescript, ett per test
-    ├── results/            # Resultater brukt i rapporten
-    └── notes.md            # Logg: hva er testet, forventet vs. observert
+Extended-RELRAD-main/        Code from Aaberg and Bratvold
+verification/
+    inputs/                  Input files for the cases
+    scripts/
+        common.py            Folders and the original sampling
+        run_cases.py         RELRAD and MCS for all cases
+        failure_histogram.py Case 1: failures per year compared with Poisson
+        expected_bias.py     Expected error with the original sampling (Appendix D)
+    results/                 Results used in the report
 ```
 
-## Oppsett
+| Report | Input file |
+|---|---|
+| Case 1 | `SimpleTest_CaseA.xlsx` |
+| Case 2 | `RBTS_Case2_E_backup.xlsx`, `RBTS_Case2_A_backup.xlsx` |
+| Case 3 | `CINELDI_Case3.xlsx` |
+
+In `results/`, files without a suffix use the original sampling, `_ttfonly` only corrected
+TTF, and `_mcfix` corrected TTF and TTR.
+
+## Running
 
 ```bash
 cd Extended-RELRAD-main
-uv venv --python 3.12        # eller: python3.12 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-uv pip install -r ../requirements.txt   # eller: pip install -r ../requirements.txt
+pip install -r ../requirements.txt
+
+cd ../verification/scripts
+python run_cases.py
+python failure_histogram.py
+python expected_bias.py
 ```
 
-## Kjøring
-
-Fra rotmappen (eller med Run-knappen i VS Code):
-
-```bash
-python verification/scripts/run_cases.py          # alle caser i verification/inputs/
-python verification/scripts/run_cases.py Case2_E  # kun caser som matcher
-python verification/scripts/run_cases.py Case2_E 0.01 0.005  # valgte beta (standard 0.05)
-python verification/scripts/run_cineldi.py
-```
-
-Resultatene skrives til `verification/results/`.
+The MCS is random, so a new run gives slightly different numbers than in the report.

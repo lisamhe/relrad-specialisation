@@ -6,8 +6,8 @@
 __pycache__/
 *.pyc
 
-# Excel-låsefiler
+# Excel lock files
 ~$*.xlsx
 
-# Midlertidige kjøringer (legg ferdige resultater i verification/results/)
+# Temporary runs (put final results in verification/results/)
 scratch/

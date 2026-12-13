@@ -1,30 +1,40 @@
-"""Common setup for the verification scripts.
-
-Adds Extended-RELRAD-main to sys.path so that the RELRAD_software package can
-be imported, hides harmless pandas warnings and defines the standard folders.
-"""
 import os
 import sys
 import warnings
 
-SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
-VERIFICATION_DIR = os.path.dirname(SCRIPTS_DIR)
-REPO_ROOT = os.path.dirname(VERIFICATION_DIR)
-CODE_ROOT = os.path.join(REPO_ROOT, 'Extended-RELRAD-main')
+import numpy as np
+import pandas as pd
 
-INPUTS = os.path.join(VERIFICATION_DIR, 'inputs')
-RESULTS = os.path.join(VERIFICATION_DIR, 'results')
-ORIGINAL_SYSTEMS = os.path.join(CODE_ROOT, 'RELRAD_software', 'Test_Systems_Verified')
+warnings.filterwarnings("ignore", category=FutureWarning)
+pd.options.mode.chained_assignment = None
 
-sys.path.insert(0, CODE_ROOT)
+# Folders
+SCRIPTS = os.path.dirname(os.path.abspath(__file__))
+INPUTS = os.path.join(SCRIPTS, '..', 'inputs')
+RESULTS = os.path.join(SCRIPTS, '..', 'results')
 
-# Hide pandas warnings about chained assignment (harmless with pandas 2.x)
-warnings.simplefilter('ignore', FutureWarning)
-warnings.simplefilter('ignore', UserWarning)
-try:
-    from pandas.errors import SettingWithCopyWarning
-    warnings.simplefilter('ignore', SettingWithCopyWarning)
-except ImportError:
-    pass
+# Make the RELRAD_software package importable
+sys.path.insert(0, os.path.join(SCRIPTS, '..', '..', 'Extended-RELRAD-main'))
 
-os.makedirs(RESULTS, exist_ok=True)
+import RELRAD_software.MonteCarloSimulation as mc
+
+
+# Sampling of TTF and TTR in the Monte Carlo simulation.
+# The corrected code (MonteCarloSimulation.py) draws u from U(1e-12, 1).
+# The original code drew u from U(0, 0.999), which is used for the results in the report.
+
+def original_history(l, r):
+    # As in the original code
+    TTF = (-1/l) * np.log(mc.rng.uniform(0, 0.999)) * 8736
+    TTR = -r * np.log(mc.rng.uniform(0, 0.999))
+    return TTF, TTR
+
+
+def ttf_only_history(l, r):
+    # Corrected TTF, original TTR
+    TTF = (-1/l) * np.log(mc.rng.uniform(1e-12, 1)) * 8736
+    TTR = -r * np.log(mc.rng.uniform(0, 0.999))
+    return TTF, TTR
+
+
+fixed_history = mc.GenerateHistory
